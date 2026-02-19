@@ -63,12 +63,16 @@ export function AppSidebar({ className }: { className?: string }) {
             <SidebarMenuItem>
               <SidebarMenuButton size="lg" asChild>
                 <Link href="/">
-                  <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                    <Sparkles className="size-4" />
+                  <div className="flex aspect-square size-10 items-center justify-center overflow-hidden rounded-lg bg-white/5 p-1 transition-all group-hover:bg-white/10 group-hover:scale-110">
+                    <img 
+                      src="/logo.png" 
+                      alt="Skillboost Logo" 
+                      className="h-full w-full object-contain"
+                    />
                   </div>
                   <div className="grid flex-1 text-left text-sm leading-tight">
-                    <span className="truncate font-semibold">Zenith Academy</span>
-                    <span className="truncate text-xs">Learning Platform</span>
+                    <span className="truncate font-semibold uppercase tracking-tight">Skillboost</span>
+                    <span className="truncate text-[10px] text-muted-foreground leading-none">Academy</span>
                   </div>
                 </Link>
               </SidebarMenuButton>

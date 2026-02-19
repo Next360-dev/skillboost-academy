@@ -5,9 +5,9 @@ import {
   AlignLeft,
   ArrowRight,
   CircleDollarSign,
+  DollarSign,
   FileText,
   ImageIcon,
-  IndianRupee,
   Layers,
   ListChecks,
   Loader2,
@@ -277,12 +277,12 @@ export default function CourseInformationForm() {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel className="flex items-center gap-2 text-foreground/80">
-                          <IndianRupee className="h-4 w-4" /> Price
+                          <DollarSign className="h-4 w-4" /> Price
                         </FormLabel>
                         <FormControl>
                           <div className="relative">
                             <span className="absolute top-2.5 left-3 font-semibold text-muted-foreground text-sm">
-                              ₹
+                              $
                             </span>
                             <Input
                               className="pl-8"

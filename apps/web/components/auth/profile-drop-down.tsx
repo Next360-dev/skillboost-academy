@@ -107,7 +107,7 @@ export default function ProfileDropdown() {
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
           <Link
-            href="https://github.com/AayushBharti/Zenith-Academy"
+            href="https://github.com/AayushBharti/skillboost-academy"
             target="_blank"
           >
             <Github className="mr-2 h-4 w-4" />

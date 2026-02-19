@@ -1,30 +1,32 @@
-import CTASection from "@/components/about/cta";
-import FAQ from "@/components/about/faq";
-// import HeroAbout from "@/components/about/hero-about"
+import HeroAbout from "@/components/about/hero-about";
+import Mission from "@/components/about/mission";
 import LearningGrid from "@/components/about/learning-grid";
-// import Mission from "@/components/about/mission"
 import Statistics from "@/components/about/statistics";
 import VideoSection from "@/components/about/vIdeo-section";
+import FAQ from "@/components/about/faq";
+import CTASection from "@/components/about/cta";
 import ReviewsCarousel from "@/components/common/review-carousel";
 
 export default function PremiumDarkModeEdTechAboutPage() {
   return (
-    <div className="min-h-screen bg-background pt-16 text-foreground">
-      {/* <HeroAbout /> */}
+    <div className="min-h-screen bg-background text-foreground">
+      <HeroAbout />
 
-      {/* <Mission /> */}
+      <div className="space-y-32 pb-32">
+        <Mission />
 
-      <LearningGrid />
+        <LearningGrid />
 
-      <Statistics />
+        <Statistics />
 
-      <VideoSection />
+        <VideoSection />
 
-      <FAQ />
+        <FAQ />
 
-      <CTASection />
+        <ReviewsCarousel />
 
-      <ReviewsCarousel />
+        <CTASection />
+      </div>
     </div>
   );
 }

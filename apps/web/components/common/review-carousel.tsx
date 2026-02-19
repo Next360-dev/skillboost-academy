@@ -1,19 +1,11 @@
 "use client";
 
-import Autoplay from "embla-carousel-autoplay";
 import { CheckCircle2, Quote, Star } from "lucide-react";
-import type React from "react";
-import { useRef } from "react";
+import React from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
+import { Marquee } from "@/components/ui/marquee";
 import { cn } from "@/lib/utils";
 
 // --- Types ---
@@ -81,23 +73,23 @@ const reviews: Review[] = [
 
 // --- Review Card Component ---
 const ReviewCard: React.FC<{ review: Review }> = ({ review }) => (
-  <Card className="group relative h-full overflow-hidden border-none bg-black/10 shadow-md transition-all duration-300 hover:shadow-lg dark:bg-white/10">
+  <Card className="group relative w-[350px] overflow-hidden border-white/5 bg-white/5 shadow-md transition-all duration-300 hover:bg-white/10 dark:bg-white/5">
     <CardContent className="relative z-10 flex h-full flex-col p-6">
-      {/* Decorative Quote - Fixed Visibility */}
-      <div className="absolute top-4 right-6 text-primary/10 transition-colors duration-300 group-hover:text-primary/20">
+      {/* Decorative Quote */}
+      <div className="absolute top-4 right-6 text-emerald-500/10 transition-colors duration-300 group-hover:text-emerald-500/20">
         <Quote className="h-12 w-12 fill-current" />
       </div>
 
       {/* Header: Avatar & Info */}
       <div className="mb-4 flex items-center gap-4">
         <div className="relative">
-          <Avatar className="h-12 w-12 border-2 border-background shadow-xs">
+          <Avatar className="h-12 w-12 border-2 border-emerald-500/20 shadow-xs">
             <AvatarImage
               alt={review.name}
               className="object-cover"
               src={review.image}
             />
-            <AvatarFallback className="bg-primary/10 font-bold text-primary">
+            <AvatarFallback className="bg-emerald-500/10 font-bold text-emerald-500">
               {review.name.charAt(0)}
             </AvatarFallback>
           </Avatar>
@@ -125,7 +117,7 @@ const ReviewCard: React.FC<{ review: Review }> = ({ review }) => (
             className={cn(
               "h-4 w-4",
               i < review.rating
-                ? "fill-amber-400 text-amber-400"
+                ? "fill-emerald-400 text-emerald-400"
                 : "fill-muted-foreground/20 text-muted-foreground/20"
             )}
             key={i}
@@ -145,20 +137,18 @@ const ReviewCard: React.FC<{ review: Review }> = ({ review }) => (
 
 // --- Carousel Component ---
 export default function ReviewsCarousel() {
-  const plugin = useRef(Autoplay({ delay: 5000, stopOnInteraction: true }));
-
   return (
     <section className="w-full bg-background py-20">
-      <div className="container mx-auto">
+      <div className="container mx-auto px-5">
         {/* Section Header */}
         <div className="mb-12 flex flex-col items-center space-y-4 text-center">
           <Badge
-            className="border-primary/20 bg-primary/5 px-3 py-1 text-primary"
+            className="border-emerald-500/20 bg-emerald-500/5 px-3 py-1 text-emerald-500"
             variant="outline"
           >
-            Reviews
+            Success Stories
           </Badge>
-          <h2 className="font-bold text-3xl tracking-tight md:text-4xl">
+          <h2 className="font-bold text-3xl tracking-tight md:text-4xl text-white">
             Loved by students worldwide
           </h2>
           <p className="max-w-2xl text-lg text-muted-foreground">
@@ -167,35 +157,18 @@ export default function ReviewsCarousel() {
           </p>
         </div>
 
-        {/* Carousel with CourseSlider Logic */}
-        <Carousel
-          className="w-full"
-          opts={{
-            align: "start",
-            loop: true,
-          }}
-          plugins={[plugin.current]}
-        >
-          <CarouselContent className="-ml-4 pb-4">
+        {/* Marquee Section */}
+        <div className="relative flex w-full flex-col items-center justify-center overflow-hidden">
+          <Marquee className="[--duration:40s]" pauseOnHover>
             {reviews.map((review) => (
-              <CarouselItem
-                className="basis-[85%] pl-4 md:basis-[45%] lg:basis-[32%] xl:basis-[25%]"
-                // "Peeking" logic matches CourseSlider
-                key={review.id}
-              >
-                <div className="h-full p-1">
-                  <ReviewCard review={review} />
-                </div>
-              </CarouselItem>
+              <ReviewCard key={review.id} review={review} />
             ))}
-          </CarouselContent>
-
-          {/* Navigation Controls */}
-          <div className="mt-4 hidden justify-end gap-2 pr-4 md:flex">
-            <CarouselPrevious className="static h-10 w-10 translate-y-0 border-muted-foreground/20 transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground" />
-            <CarouselNext className="static h-10 w-10 translate-y-0 border-muted-foreground/20 transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground" />
-          </div>
-        </Carousel>
+          </Marquee>
+          
+          {/* Fading Shadows */}
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-linear-to-r from-background"></div>
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-1/4 bg-linear-to-l from-background"></div>
+        </div>
       </div>
     </section>
   );

@@ -258,7 +258,7 @@ export default function CourseDetails() {
               <CardContent className="space-y-6 p-6">
                 <div className="space-y-1">
                   <div className="font-bold text-3xl text-foreground">
-                    ₹{course.price}
+                    ${course.price}
                   </div>
                 </div>
 

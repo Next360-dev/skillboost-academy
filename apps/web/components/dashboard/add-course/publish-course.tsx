@@ -179,7 +179,7 @@ const PublishCourseForm = () => {
                   {course?.courseContent?.length || 0} Sections
                 </Badge>
                 <Badge variant="outline">
-                  {course?.price > 0 ? `₹${course.price}` : "Free"}
+                  {course?.price > 0 ? `$${course.price}` : "Free"}
                 </Badge>
               </div>
             </div>

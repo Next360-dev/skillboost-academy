@@ -18,7 +18,7 @@ function Signup() {
           description2="Education to future-proof your career."
           formType="signup"
           image="/assets/signup.webp"
-          title="Join the millions learning to code with ZenithAcademy for free"
+          title="Join the millions learning with Skillboost Academy for free"
         />
       )}
     </OpenRoute>

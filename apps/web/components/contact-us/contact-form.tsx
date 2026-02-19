@@ -111,32 +111,33 @@ export default function ContactForm() {
       initial={{ opacity: 0, y: 20 }}
       transition={{ duration: 0.5 }}
     >
-      <Card className="border-muted/40 shadow-lg">
-        <CardHeader className="space-y-1 text-center sm:text-left">
-          <CardTitle className="font-bold text-3xl tracking-tight">
+      <Card className="border-emerald-500/10 bg-white/5 backdrop-blur-xl shadow-2xl overflow-hidden rounded-3xl">
+        <div className="absolute top-0 left-0 w-full h-1 bg-emerald-500" />
+        <CardHeader className="space-y-4 p-8 sm:p-12 pb-0 sm:pb-0">
+          <CardTitle className="font-black text-3xl tracking-tight text-white md:text-4xl">
             Get in touch
           </CardTitle>
-          <CardDescription className="text-lg">
-            We&apos;d love to hear from you. Fill out the form below.
+          <CardDescription className="text-lg text-neutral-400">
+            We'd love to hear from you. Fill out the form below.
           </CardDescription>
         </CardHeader>
 
-        <CardContent>
+        <CardContent className="p-8 sm:p-12">
           <Form {...form}>
-            <form className="space-y-6" onSubmit={form.handleSubmit(onSubmit)}>
+            <form className="space-y-8" onSubmit={form.handleSubmit(onSubmit)}>
               {/* Name Row */}
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
                 <FormField
                   control={form.control}
                   name="firstName"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>First Name</FormLabel>
+                      <FormLabel className="text-white font-bold ml-1">First Name</FormLabel>
                       <FormControl>
                         <Input
                           placeholder="John"
                           {...field}
-                          className="bg-background"
+                          className="h-12 bg-neutral-900 border-white/10 rounded-xl focus-visible:ring-emerald-500 focus-visible:border-emerald-500 transition-all placeholder:text-neutral-600 text-white"
                         />
                       </FormControl>
                       <FormMessage />
@@ -148,12 +149,12 @@ export default function ContactForm() {
                   name="lastName"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Last Name</FormLabel>
+                      <FormLabel className="text-white font-bold ml-1">Last Name</FormLabel>
                       <FormControl>
                         <Input
                           placeholder="Doe"
                           {...field}
-                          className="bg-background"
+                          className="h-12 bg-neutral-900 border-white/10 rounded-xl focus-visible:ring-emerald-500 focus-visible:border-emerald-500 transition-all placeholder:text-neutral-600 text-white"
                         />
                       </FormControl>
                       <FormMessage />
@@ -168,13 +169,13 @@ export default function ContactForm() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email Address</FormLabel>
+                    <FormLabel className="text-white font-bold ml-1">Email Address</FormLabel>
                     <FormControl>
                       <Input
                         placeholder="john.doe@example.com"
                         type="email"
                         {...field}
-                        className="bg-background"
+                        className="h-12 bg-neutral-900 border-white/10 rounded-xl focus-visible:ring-emerald-500 focus-visible:border-emerald-500 transition-all placeholder:text-neutral-600 text-white"
                       />
                     </FormControl>
                     <FormMessage />
@@ -184,7 +185,7 @@ export default function ContactForm() {
 
               {/* Phone Number with Combobox */}
               <div className="grid gap-2">
-                <FormLabel>Phone Number</FormLabel>
+                <FormLabel className="text-white font-bold ml-1">Phone Number</FormLabel>
                 <div className="flex gap-4">
                   <FormField
                     control={form.control}
@@ -200,7 +201,7 @@ export default function ContactForm() {
                               <Button
                                 aria-expanded={openCountry}
                                 className={cn(
-                                  "w-[120px] justify-between bg-background",
+                                  "h-12 w-[120px] justify-between bg-neutral-900 border-white/10 rounded-xl hover:bg-neutral-800 text-white",
                                   !field.value && "text-muted-foreground"
                                 )}
                                 role="combobox"
@@ -217,12 +218,12 @@ export default function ContactForm() {
                           </PopoverTrigger>
                           <PopoverContent
                             align="start"
-                            className="w-[280px] p-0"
+                            className="w-[280px] p-0 bg-neutral-900 border-white/10"
                           >
-                            <Command>
-                              <CommandInput placeholder="Search country..." />
+                            <Command className="bg-neutral-900">
+                              <CommandInput placeholder="Search country..." className="text-white" />
                               <CommandList>
-                                <CommandEmpty>No country found.</CommandEmpty>
+                                <CommandEmpty className="py-6 text-center text-sm text-neutral-500">No country found.</CommandEmpty>
                                 <CommandGroup>
                                   {countryCode.map((item) => (
                                     <CommandItem
@@ -230,12 +231,13 @@ export default function ContactForm() {
                                       onSelect={() => {
                                         form.setValue("countryCode", item.code);
                                         setOpenCountry(false);
-                                      }} // Search by name or code
+                                      }}
+                                      className="text-white hover:bg-emerald-500/10 cursor-pointer"
                                       value={`${item.country} ${item.code}`}
                                     >
                                       <Check
                                         className={cn(
-                                          "mr-2 h-4 w-4",
+                                          "mr-2 h-4 w-4 text-emerald-500",
                                           item.code === field.value
                                             ? "opacity-100"
                                             : "opacity-0"
@@ -244,7 +246,7 @@ export default function ContactForm() {
                                       <span className="flex-1 truncate">
                                         {item.country}
                                       </span>
-                                      <span className="text-muted-foreground text-xs">
+                                      <span className="text-neutral-500 text-xs">
                                         {item.code}
                                       </span>
                                     </CommandItem>
@@ -266,7 +268,7 @@ export default function ContactForm() {
                       <FormItem className="flex-1">
                         <FormControl>
                           <Input
-                            className="bg-background"
+                            className="h-12 bg-neutral-900 border-white/10 rounded-xl focus-visible:ring-emerald-500 focus-visible:border-emerald-500 transition-all placeholder:text-neutral-600 text-white"
                             placeholder="123 456 7890"
                             type="tel"
                             {...field}
@@ -285,10 +287,10 @@ export default function ContactForm() {
                 name="message"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Message</FormLabel>
+                    <FormLabel className="text-white font-bold ml-1">Message</FormLabel>
                     <FormControl>
                       <Textarea
-                        className="min-h-[120px] resize-none bg-background"
+                        className="min-h-[160px] resize-none bg-neutral-900 border-white/10 rounded-xl focus-visible:ring-emerald-500 focus-visible:border-emerald-500 transition-all placeholder:text-neutral-600 text-white"
                         placeholder="Tell us about your project or inquiry..."
                         {...field}
                       />
@@ -300,19 +302,19 @@ export default function ContactForm() {
 
               {/* Submit Button */}
               <Button
-                className="w-full shadow-sm md:w-auto md:min-w-[150px]"
+                className="w-full h-14 rounded-xl bg-emerald-500 text-white font-black text-lg hover:bg-emerald-600 shadow-xl shadow-emerald-500/20 transition-all active:scale-95 group"
                 disabled={loading}
                 size="lg"
                 type="submit"
               >
                 {loading ? (
                   <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    <Loader2 className="mr-2 h-5 w-5 animate-spin" />
                     Sending...
                   </>
                 ) : (
                   <>
-                    Send Message <Send className="ml-2 h-4 w-4" />
+                    Send Message <Send className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                   </>
                 )}
               </Button>

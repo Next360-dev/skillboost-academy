@@ -24,7 +24,7 @@ export default function InstructorSection() {
 
             <div className="relative overflow-hidden rounded-3xl shadow-2xl shadow-neutral-200/50 dark:shadow-black/50">
               <img // Or <Image /> if you have Next.js image config set up
-                alt="ZenithAcademy Instructor"
+                alt="Skillboost Academy Instructor"
                 className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
                 src="/assets/instructor-pic.png"
                 style={{ maxHeight: "600px" }}
@@ -65,7 +65,7 @@ export default function InstructorSection() {
               </h2>
               <p className="text-lg text-neutral-600 leading-relaxed dark:text-neutral-400">
                 Join a global community of educators and teach millions of
-                students from around the world. ZenithAcademy gives you the
+                students from around the world. Skillboost Academy gives you the
                 tools to create courses, share your knowledge, and grow your
                 teaching career.
               </p>

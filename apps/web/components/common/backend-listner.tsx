@@ -78,7 +78,8 @@ export default function BackendListener() {
       }
     };
 
-    checkServerHealth();
+    // Disabled for standalone mode
+    // checkServerHealth();
   }, []);
 
   return null;

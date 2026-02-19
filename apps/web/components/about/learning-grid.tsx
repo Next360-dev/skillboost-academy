@@ -138,7 +138,7 @@ export default function LearningGrid() {
       <div className="container mx-auto px-5">
         <div className="mb-12 text-center">
           <h2 className="mb-4 font-bold text-3xl tracking-tight sm:text-4xl">
-            Discover the ZenithAcademy{" "}
+            Discover the Skillboost Academy{" "}
             <span className="text-primary">Advantage</span>
           </h2>
           <p className="mx-auto max-w-2xl text-muted-foreground text-xl">

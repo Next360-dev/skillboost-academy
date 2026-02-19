@@ -2,7 +2,7 @@
 
 import { BarChart, BookOpen, Layers } from "lucide-react";
 import { AnimatePresence, motion, type Variants } from "motion/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -10,7 +10,12 @@ import { HomePageExplore } from "@/data/homepage-explore";
 import { cn } from "@/lib/utils";
 import HighlightText from "./highlighted-text";
 
-const tabsName = ["Free Courses", "Trending Now", "Career Growth"];
+const tabsName = [
+  "Media & Content",
+  "Business & Marketing",
+  "Trading & Finance",
+  "Development",
+];
 
 // Animation Variants
 const containerVariants = {
@@ -31,9 +36,20 @@ const cardVariants = {
   },
 };
 
-export default function ExploreMore() {
-  const [currentTab, setCurrentTab] = useState(tabsName[0]);
-  const [courses, setCourses] = useState(HomePageExplore[0]?.courses);
+export default function ExploreMore({ initialTab }: { initialTab?: string }) {
+  const [currentTab, setCurrentTab] = useState(initialTab || tabsName[0]);
+  const [courses, setCourses] = useState(() => {
+    const tabToUse = initialTab || tabsName[0];
+    const result = HomePageExplore.find((course) => course.tag === tabToUse);
+    return result?.courses || HomePageExplore[0]?.courses;
+  });
+
+  // Synchronize state with initialTab if it changes (e.g., via query param in parent)
+  useEffect(() => {
+    if (initialTab && tabsName.includes(initialTab)) {
+      setMyCards(initialTab);
+    }
+  }, [initialTab]);
 
   const setMyCards = (value: string) => {
     setCurrentTab(value);
@@ -42,37 +58,48 @@ export default function ExploreMore() {
   };
 
   return (
-    <section className="w-full bg-background py-20">
+    <section className="relative w-full overflow-hidden bg-background py-24">
+      {/* Background decoration */}
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_right,rgba(131,122,255,0.05),transparent_50%)]" />
+
       <div className="container mx-auto flex flex-col items-center px-4">
         {/* Header Section */}
-        <div className="mb-10 max-w-2xl space-y-4 text-center">
-          <h2 className="font-bold text-3xl text-foreground tracking-tight md:text-4xl">
-            Unlock Your <HighlightText text="Potential" />
+        <div className="mb-14 max-w-3xl space-y-4 text-center">
+          <motion.div
+            animate={{ opacity: 1, y: 0 }}
+            className="inline-block rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-primary text-xs tracking-widest uppercase"
+            initial={{ opacity: 0, y: 10 }}
+            transition={{ duration: 0.5 }}
+          >
+            Explore the Catalog
+          </motion.div>
+          <h2 className="text-balance font-bold text-4xl text-foreground tracking-tight md:text-5xl">
+            Choose Your <HighlightText text="Learning Path" />
           </h2>
-          <p className="text-lg text-muted-foreground leading-relaxed">
-            Curated learning paths designed to help you master new skills and
-            advance your career.
+          <p className="text-lg text-muted-foreground leading-relaxed md:text-xl">
+            Expert-led courses designed for the next generation of digital professionals. 
+            Select a category to see top-rated programs.
           </p>
         </div>
 
-        {/* Professional Segmented Tabs */}
-        <div className="mb-12 inline-flex items-center justify-center rounded-full bg-muted p-1.5">
+        {/* Premium Segmented Tabs */}
+        <div className="mb-16 flex flex-wrap items-center justify-center gap-2 rounded-2xl bg-muted/50 p-2 backdrop-blur-md md:rounded-full">
           {tabsName.map((tab) => {
             const isActive = currentTab === tab;
             return (
               <button
                 className={cn(
-                  "relative rounded-full px-6 py-2 font-medium text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                  "relative rounded-full px-6 py-2.5 font-semibold text-sm transition-all duration-300 focus-visible:outline-none",
                   isActive
-                    ? "text-foreground" // Active text color (Dark in light mode)
-                    : "text-muted-foreground hover:text-foreground" // Inactive text color
+                    ? "text-primary-foreground"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}
                 key={tab}
                 onClick={() => setMyCards(tab)}
               >
                 {isActive && (
                   <motion.div
-                    className="absolute inset-0 rounded-full bg-background shadow-sm"
+                    className="absolute inset-0 rounded-full bg-primary shadow-lg shadow-primary/20"
                     layoutId="activeTab"
                     transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                   />
@@ -96,41 +123,44 @@ export default function ExploreMore() {
             >
               {courses?.map((course, index) => (
                 <motion.div key={index} variants={cardVariants as Variants}>
-                  <Card className="flex h-full flex-col border border-border bg-background shadow-none transition-colors duration-300 hover:border-primary/40">
+                  <Card className="group flex h-full flex-col overflow-hidden border border-white/10 bg-white/5 shadow-2xl backdrop-blur-md transition-all duration-500 hover:border-primary/40 hover:bg-white/10 hover:shadow-primary/5">
                     <CardHeader className="pb-3">
-                      <div className="mb-3 flex items-center justify-between">
+                      <div className="mb-4 flex items-center justify-between">
                         <Badge
-                          className="bg-secondary/50 font-medium text-secondary-foreground hover:bg-secondary/60"
+                          className="rounded-full bg-primary/10 font-bold text-primary text-xs uppercase hover:bg-primary/20"
                           variant="secondary"
                         >
                           {course.level}
                         </Badge>
-                        <div className="flex items-center gap-1.5 font-medium text-muted-foreground text-xs">
-                          <Layers className="h-3.5 w-3.5" />
-                          <span>Path</span>
+                        <div className="flex items-center gap-1.5 font-semibold text-muted-foreground/60 text-[10px] tracking-widest uppercase">
+                          <Layers className="h-3 w-3" />
+                          <span>Certification Path</span>
                         </div>
                       </div>
-                      <CardTitle className="font-bold text-foreground text-xl">
+                      <CardTitle className="font-bold text-foreground text-xl transition-colors group-hover:text-primary">
                         {course.heading}
                       </CardTitle>
                     </CardHeader>
 
-                    <CardContent className="flex flex-grow flex-col justify-between gap-6">
+                    <CardContent className="flex grow flex-col justify-between gap-6">
                       <p className="text-muted-foreground text-sm leading-relaxed">
                         {course.description}
                       </p>
 
                       {/* Meta Data Divider */}
-                      <div className="mt-auto border-border border-t pt-4">
-                        <div className="flex items-center gap-6 text-muted-foreground text-sm">
+                      <div className="mt-auto border-white/5 border-t pt-5">
+                        <div className="flex items-center justify-between text-muted-foreground text-xs">
                           <div className="flex items-center gap-2">
-                            <BookOpen className="h-4 w-4 text-primary" />
-                            <span>{course.lessionNumber} Lessons</span>
+                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/5 group-hover:bg-primary/10">
+                              <BookOpen className="h-4 w-4 text-primary" />
+                            </div>
+                            <span className="font-medium">{course.lessionNumber} Lessons</span>
                           </div>
-                          {/* Optional: Add duration or other meta data here */}
                           <div className="flex items-center gap-2">
-                            <BarChart className="h-4 w-4 text-primary" />
-                            <span>Curated</span>
+                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/5 group-hover:bg-emerald-500/10">
+                              <BarChart className="h-4 w-4 text-emerald-500" />
+                            </div>
+                            <span className="font-medium uppercase tracking-tighter">Verified</span>
                           </div>
                         </div>
                       </div>

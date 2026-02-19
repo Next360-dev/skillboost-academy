@@ -34,13 +34,13 @@ export default function VideoSection() {
       <div className="container mx-auto px-5">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="mb-4 font-bold text-3xl tracking-tight sm:text-4xl">
-            Experience ZenithAcademy
+            Experience Skillboost Academy
           </h2>
           <Badge className="mb-6" variant="outline">
             The Future of Learning
           </Badge>
           <p className="mt-4 mb-8 text-muted-foreground">
-            Discover how ZenithAcademy is revolutionizing education through
+            Discover how Skillboost Academy is revolutionizing education through
             immersive and interactive learning experiences.
           </p>
         </div>

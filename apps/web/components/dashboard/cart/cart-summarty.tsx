@@ -38,10 +38,10 @@ export default function CartSummary() {
         </CardTitle>
         <div className="pt-2">
           <span className="font-bold text-3xl text-foreground">
-            ₹{total.toLocaleString("en-IN")}
+            ${total.toLocaleString("en-US")}
           </span>
           <span className="ml-2 text-muted-foreground text-sm line-through">
-            ₹{(total * 1.2).toLocaleString("en-IN")}
+            ${(total * 1.2).toLocaleString("en-US")}
           </span>
           <span className="mt-1 block font-medium text-emerald-600 text-xs">
             20% off using coupon code
@@ -67,17 +67,17 @@ export default function CartSummary() {
           <div className="flex justify-between">
             <span className="text-muted-foreground">Subtotal</span>
             <span className="font-medium">
-              ₹{total.toLocaleString("en-IN")}
+              ${total.toLocaleString("en-US")}
             </span>
           </div>
           <div className="flex justify-between">
             <span className="text-muted-foreground">Discount</span>
-            <span className="font-medium text-emerald-600">- ₹0</span>
+            <span className="font-medium text-emerald-600">- $0</span>
           </div>
           <div className="mt-2 flex justify-between border-t pt-3">
             <span className="font-bold text-base">Total</span>
             <span className="font-bold text-base">
-              ₹{total.toLocaleString("en-IN")}
+              ${total.toLocaleString("en-US")}
             </span>
           </div>
         </div>

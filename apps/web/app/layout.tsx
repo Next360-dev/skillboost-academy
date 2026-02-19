@@ -3,6 +3,7 @@ import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import localFont from "next/font/local";
+import Footer from "@/components/common/footer";
 import Navbar from "@/components/common/navbar/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
@@ -22,13 +23,13 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "Zentih Minds",
-    template: "%s | Zentih Minds",
+    default: "Skillboost Academy",
+    template: "%s | Skillboost Academy",
   },
   description:
-    "Zentih Minds is a platform for learning and exploring the world of AI and technology.",
+    "Skillboost Academy is a platform for mastering modern digital skills in Media, Marketing, Trading, and Development.",
   icons: {
-    icon: "/favicon.ico",
+    icon: "/favicon.png",
   },
 };
 
@@ -57,7 +58,7 @@ export default function RootLayout({
           <Toaster position="top-center" />
           <Navbar />
           {children}
-          {/* <Footer /> */}
+          <Footer />
         </ThemeProvider>
       </body>
     </html>

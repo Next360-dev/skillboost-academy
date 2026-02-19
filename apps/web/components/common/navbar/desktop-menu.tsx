@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import * as React from "react";
 
 import {
@@ -16,6 +17,7 @@ import {
 import { cn } from "@/lib/utils";
 
 export default function DesktopMenu({ navData }: { navData: any[] }) {
+  const pathname = usePathname();
   return (
     <NavigationMenu>
       <NavigationMenuList>
@@ -77,7 +79,15 @@ export default function DesktopMenu({ navData }: { navData: any[] }) {
                 asChild
                 className={navigationMenuTriggerStyle()}
               >
-                <Link href={item.href}>{item.label}</Link>
+                <Link 
+                  href={item.href}
+                  onClick={(e) => {
+                    if (item.href === "/" && pathname === "/") {
+                      e.preventDefault();
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }
+                  }}
+                >{item.label}</Link>
               </NavigationMenuLink>
             </NavigationMenuItem>
           );

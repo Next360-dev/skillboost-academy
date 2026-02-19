@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import { ModeToggle } from "@/components/common/mode-toggle";
@@ -21,6 +22,7 @@ interface MobileMenuProps {
 }
 
 export default function MobileMenu({ navData, token }: MobileMenuProps) {
+  const pathname = usePathname();
   // 'main' means top level. Any other string is the ID of the active submenu.
   const [activeMenu, setActiveMenu] = useState<string>("main");
 
@@ -93,6 +95,12 @@ export default function MobileMenu({ navData, token }: MobileMenuProps) {
                       <Link
                         className="flex w-full items-center rounded-md p-3 font-medium text-base hover:bg-muted"
                         href={item.href}
+                        onClick={(e) => {
+                          if (item.href === "/" && pathname === "/") {
+                            e.preventDefault();
+                            window.scrollTo({ top: 0, behavior: "smooth" });
+                          }
+                        }}
                       >
                         {item.label}
                       </Link>
@@ -116,6 +124,12 @@ export default function MobileMenu({ navData, token }: MobileMenuProps) {
                     className="group flex items-start gap-3 rounded-md p-3 hover:bg-muted"
                     href={subItem.href}
                     key={subItem.title}
+                    onClick={(e) => {
+                      if (subItem.href === "/" && pathname === "/") {
+                        e.preventDefault();
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                      }
+                    }}
                   >
                     <div className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border bg-background group-hover:border-primary/50">
                       {subItem.icon && <subItem.icon className="h-4 w-4" />}

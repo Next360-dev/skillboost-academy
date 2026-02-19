@@ -1,236 +1,189 @@
 export const HomePageExplore = [
   {
-    tag: "Free Courses",
+    tag: "Media & Content",
     courses: [
-      {
-        heading: "Mastering HTML",
-        description:
-          "Learn how to structure web pages with HTML, including adding text, links, images, and more. Start building the foundation of web development.",
-        level: "Beginner",
-        lessionNumber: 6,
-      },
-      {
-        heading: "Advanced CSS Techniques",
-        description:
-          "Dive deeper into CSS3 and HTML5, mastering animations, transitions, and responsive layouts to create visually stunning websites.",
-        level: "Intermediate",
-        lessionNumber: 8,
-      },
-      {
-        heading: "Responsive Web Design",
-        description:
-          "Build responsive websites that adapt seamlessly to different devices and screen sizes using modern techniques and best practices.",
-        level: "Intermediate",
-        lessionNumber: 7,
-      },
-      {
-        heading: "Getting Started with Git",
-        description:
-          "Learn the basics of Git, a version control system. Understand key commands, branching, and collaboration techniques.",
-        level: "Beginner",
-        lessionNumber: 5,
-      },
-      {
-        heading: "Introduction to SEO",
-        description:
-          "Understand the fundamentals of SEO and how to optimize your web pages to rank better in search engines.",
-        level: "Beginner",
-        lessionNumber: 6,
-      },
-      {
-        heading: "Building Personal Websites",
-        description:
-          "Create a fully functional personal website using HTML, CSS, and JavaScript from scratch.",
-        level: "Beginner",
-        lessionNumber: 9,
-      },
-    ],
-  },
-  {
-    tag: "Beginner Friendly",
-    courses: [
-      {
-        heading: "JavaScript Fundamentals",
-        description:
-          "Start your journey with JavaScript by learning key concepts like variables, functions, loops, and manipulating the DOM.",
-        level: "Beginner",
-        lessionNumber: 6,
-      },
-      {
-        heading: "Python Essentials",
-        description:
-          "Begin coding with Python by understanding its syntax, data structures, and core concepts through hands-on projects.",
-        level: "Beginner",
-        lessionNumber: 7,
-      },
-      {
-        heading: "SQL Basics",
-        description:
-          "Get introduced to SQL with essential database operations. Learn to query, update, and manage data using SQL with PostgreSQL.",
-        level: "Beginner",
-        lessionNumber: 5,
-      },
-      {
-        heading: "Introduction to Java",
-        description:
-          "Learn the basics of Java programming language including object-oriented programming, syntax, and data structures.",
-        level: "Beginner",
-        lessionNumber: 6,
-      },
-      {
-        heading: "Getting Started with C++",
-        description:
-          "Explore the basics of C++, focusing on control structures, functions, and classes to solve programming challenges.",
-        level: "Beginner",
-        lessionNumber: 8,
-      },
-      {
-        heading: "Intro to Bash Scripting",
-        description:
-          "Learn how to automate tasks in Unix/Linux systems using Bash scripting and common terminal commands.",
-        level: "Intermediate",
-        lessionNumber: 6,
-      },
-    ],
-  },
-  {
-    tag: "Trending Now",
-    courses: [
-      {
-        heading: "Mobile App Development",
-        description:
-          "Learn the core concepts of mobile app development. Build apps from scratch with intuitive UI, navigation, and data storage.",
-        level: "Beginner",
-        lessionNumber: 6,
-      },
-      {
-        heading: "React for Web Development",
-        description:
-          "Unlock the potential of React, learning its core concepts like JSX, components, state, and building dynamic web applications.",
-        level: "Intermediate",
-        lessionNumber: 7,
-      },
-      {
-        heading: "Cybersecurity 101",
-        description:
-          "Gain knowledge in cybersecurity fundamentals, protecting networks, identifying threats, and securing sensitive information.",
-        level: "Intermediate",
-        lessionNumber: 8,
-      },
-      {
-        heading: "Blockchain Fundamentals",
-        description:
-          "Learn the basics of blockchain technology, including cryptography, consensus mechanisms, and smart contracts.",
-        level: "Advanced",
-        lessionNumber: 9,
-      },
-      {
-        heading: "Data Science with Python",
-        description:
-          "Discover how to analyze and visualize data using Python libraries like Pandas, NumPy, and Matplotlib.",
-        level: "Intermediate",
-        lessionNumber: 8,
-      },
-      {
-        heading: "DevOps Essentials",
-        description:
-          "Explore the world of DevOps, including CI/CD, containerization with Docker, and orchestration with Kubernetes.",
-        level: "Advanced",
-        lessionNumber: 10,
-      },
-    ],
-  },
-  {
-    tag: "Skill Development",
-    courses: [
-      {
-        heading: "Building with Flask",
-        description:
-          "Explore Flask, a Python framework, and learn to develop robust web applications with dynamic routes and database integration.",
-        level: "Beginner",
-        lessionNumber: 7,
-      },
-      {
-        heading: "Django Web Development",
-        description:
-          "Master Django by creating a full-featured web app. Learn templating, database interaction, and deploy your project live.",
-        level: "Intermediate",
-        lessionNumber: 9,
-      },
-      {
-        heading: "FastAPI for Modern Apps",
-        description:
-          "Learn FastAPI, a cutting-edge Python framework for building APIs, and create highly performant, production-ready applications.",
-        level: "Intermediate",
-        lessionNumber: 8,
-      },
-      {
-        heading: "Node.js and Express",
-        description:
-          "Learn how to build back-end services using Node.js and Express. Handle requests, routes, and integrate databases.",
-        level: "Beginner",
-        lessionNumber: 7,
-      },
-      {
-        heading: "REST API Development",
-        description:
-          "Master the creation of RESTful APIs using different tools and frameworks like Django and Flask.",
-        level: "Intermediate",
-        lessionNumber: 8,
-      },
-      {
-        heading: "Building Microservices with Node",
-        description:
-          "Learn how to design and develop scalable microservices using Node.js and communicate between them with event-driven architectures.",
-        level: "Advanced",
-        lessionNumber: 10,
-      },
-    ],
-  },
-  {
-    tag: "Career Growth",
-    courses: [
-      {
-        heading: "Next.js Essentials",
-        description:
-          "Discover Next.js, a powerful React framework for building highly optimized, server-rendered applications with ease.",
-        level: "Intermediate",
-        lessionNumber: 9,
-      },
       {
         heading: "Graphic Design Basics",
         description:
-          "Develop a strong foundation in design principles, including typography, layout, and color theory, using Adobe Photoshop.",
+          "Develop a strong foundation in design principles, including typography, layout, and color theory, using Adobe Creative Suite.",
         level: "Beginner",
-        lessionNumber: 6,
+        lessionNumber: 8,
       },
       {
-        heading: "Sanity CMS for Developers",
+        heading: "Professional Video Editing",
         description:
-          "Get hands-on with Sanity, a powerful headless CMS. Learn how to integrate structured content into any platform or application.",
+          "Master Premiere Pro and After Effects. Learn cinematic storytelling, color grading, and motion graphics for modern creators.",
         level: "Intermediate",
-        lessionNumber: 7,
+        lessionNumber: 12,
       },
       {
-        heading: "Building SaaS Applications",
+        heading: "Content Strategy & Creation",
         description:
-          "Learn how to design, develop, and deploy software as a service (SaaS) applications with a focus on scalability and security.",
-        level: "Advanced",
+          "Build a presence on YouTube, Instagram, and TikTok. Learn how to script, film, and edit content that goes viral.",
+        level: "Beginner",
         lessionNumber: 10,
       },
       {
-        heading: "Agile Project Management",
+        heading: "Photography Mastery",
         description:
-          "Understand the core principles of Agile project management and how to implement them in software development projects.",
+          "From camera basics to advanced lighting and post-processing. Capture stunning visuals that tell powerful stories.",
+        level: "Intermediate",
+        lessionNumber: 15,
+      },
+      {
+        heading: "UI/UX Design for Creators",
+        description:
+          "Learn to design beautiful interfaces and intuitive user experiences using Figma and modern design systems.",
+        level: "Intermediate",
+        lessionNumber: 9,
+      },
+      {
+        heading: "Motion Graphics with Canva",
+        description:
+          "Create eye-catching social media assets and animations quickly using Canva's advanced design tools.",
+        level: "Beginner",
+        lessionNumber: 6,
+      },
+    ],
+  },
+  {
+    tag: "Business & Marketing",
+    courses: [
+      {
+        heading: "Digital Marketing Blueprint",
+        description:
+          "A complete guide to SEO, SEM, and SMM. Learn how to drive traffic and convert visitors into loyal customers.",
+        level: "Beginner",
+        lessionNumber: 14,
+      },
+      {
+        heading: "Affiliate Marketing Pro",
+        description:
+          "Build a passive income stream by promoting high-ticket products. Master niche selection and traffic generation.",
         level: "Intermediate",
         lessionNumber: 8,
       },
       {
-        heading: "Becoming a Full-Stack Developer",
+        heading: "Facebook & Instagram Ads",
         description:
-          "Learn the skills needed to become a full-stack developer, covering front-end, back-end, and everything in between.",
+          "Master the Meta Ads Manager. Create high-converting ad campaigns, manage budgets, and optimize for ROAS.",
         level: "Advanced",
+        lessionNumber: 11,
+      },
+      {
+        heading: "Dropshipping & E-commerce",
+        description:
+          "Start your own online store. Learn product sourcing, Shopify setup, and scaling your e-commerce business.",
+        level: "Intermediate",
         lessionNumber: 10,
+      },
+      {
+        heading: "Influencer Marketing Strategy",
+        description:
+          "Learn how to collaborate with brands as an influencer or how to use influencers to grow your own business.",
+        level: "Beginner",
+        lessionNumber: 7,
+      },
+      {
+        heading: "Copywriting for Conversions",
+        description:
+          "Write words that sell. Master sales pages, email marketing, and persuasive storytelling for digital products.",
+        level: "Intermediate",
+        lessionNumber: 9,
+      },
+    ],
+  },
+  {
+    tag: "Trading & Finance",
+    courses: [
+      {
+        heading: "Trading Fundamentals",
+        description:
+          "Learn the basics of stock and crypto markets. Understand price action, candlesticks, and market mechanics.",
+        level: "Beginner",
+        lessionNumber: 7,
+      },
+      {
+        heading: "Technical Analysis Masterclass",
+        description:
+          "Master indicators, support/resistance, and chart patterns. Build a data-driven trading strategy.",
+        level: "Intermediate",
+        lessionNumber: 13,
+      },
+      {
+        heading: "Crypto & Blockchain Essentials",
+        description:
+          "Deep dive into Bitcoin, Ethereum, and DeFi. Understand how the decentralized future of finance works.",
+        level: "Beginner",
+        lessionNumber: 9,
+      },
+      {
+        heading: "Options Trading Strategies",
+        description:
+          "Learn advanced options strategies for hedging and income generation. Manage risk in volatile markets.",
+        level: "Advanced",
+        lessionNumber: 11,
+      },
+      {
+        heading: "Personal Finance & Investing",
+        description:
+          "Manage your wealth. Understand asset allocation, index funds, and long-term financial planning.",
+        level: "Beginner",
+        lessionNumber: 6,
+      },
+      {
+        heading: "Risk Management for Traders",
+        description:
+          "The most important skill in trading. Learn how to protect your capital and stay profitable long-term.",
+        level: "Intermediate",
+        lessionNumber: 8,
+      },
+    ],
+  },
+  {
+    tag: "Development",
+    courses: [
+      {
+        heading: "Modern Web Development",
+        description:
+          "Build responsive websites using React, Tailwind CSS, and Next.js. Master the tools used by modern startups.",
+        level: "Intermediate",
+        lessionNumber: 18,
+      },
+      {
+        heading: "AI & Machine Learning",
+        description:
+          "Learn to integrate AI into your apps. Understand LLMs, prompt engineering, and building with OpenAI APIs.",
+        level: "Advanced",
+        lessionNumber: 14,
+      },
+      {
+        heading: "App Development with Flutter",
+        description:
+          "Create cross-platform mobile apps for iOS and Android from a single codebase with beautiful UIs.",
+        level: "Intermediate",
+        lessionNumber: 15,
+      },
+      {
+        heading: "Python for Automation",
+        description:
+          "Automate boring tasks and build web scrapers, data processors, and mini-tools using Python.",
+        level: "Beginner",
+        lessionNumber: 9,
+      },
+      {
+        heading: "SaaS Product Development",
+        description:
+          "Learn how to design, build, and launch a Software as a Service product from scratch to subscription.",
+        level: "Advanced",
+        lessionNumber: 20,
+      },
+      {
+        heading: "Backend with Node & SQL",
+        description:
+          "Build scalable servers and manage databases. Learn API design, authentication, and performance tuning.",
+        level: "Intermediate",
+        lessionNumber: 12,
       },
     ],
   },

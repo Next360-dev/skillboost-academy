@@ -1,7 +1,7 @@
 "use client";
 
 import ReviewsCarousel from "@/components/common/review-carousel";
-import { CodeBlocksSection } from "@/components/home/code-blocks";
+import { ExperienceSection } from "@/components/home/experience-section";
 import ExploreMore from "@/components/home/explore-more";
 import { Features } from "@/components/home/features";
 import Hero from "@/components/home/hero";
@@ -12,7 +12,7 @@ export default function Home() {
     <main className="relative mx-auto overflow-x-hidden dark:bg-black-100">
       <Hero />
       <Features />
-      <CodeBlocksSection />
+      <ExperienceSection />
       <ExploreMore />
       <InstructorSection />
       <ReviewsCarousel />

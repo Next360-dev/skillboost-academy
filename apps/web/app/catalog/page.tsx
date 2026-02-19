@@ -10,11 +10,12 @@ import {
   Search,
   X,
 } from "lucide-react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useDebounceValue } from "usehooks-ts";
 import { CourseCard } from "@/components/common/course-card";
+import { cn } from "@/lib/utils";
 // Components
 import { CourseSlider } from "@/components/common/course-slider";
 import { Badge } from "@/components/ui/badge";
@@ -54,11 +55,14 @@ const getCategoryStyle = (name: string) => {
   return { icon: Code2, color: "text-primary", bg: "bg-primary/10" };
 };
 
+import HighlightText from "@/components/home/highlighted-text";
+
 export default function CatalogPage() {
   // Data State
   const [allCategories, setAllCategories] = useState<Category[]>([]);
   const [trendingCourses, setTrendingCourses] = useState<CourseDetails[]>([]);
   const [newCourses, setNewCourses] = useState<CourseDetails[]>([]);
+  const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [loading, setLoading] = useState(true);
 
   // Search State
@@ -86,8 +90,8 @@ export default function CatalogPage() {
           const publishedCourses = coursesRes.data.data.filter(
             (c: CourseDetails) => c.status === COURSE_STATUS.PUBLISHED
           );
-          setTrendingCourses(publishedCourses.slice(0, 5));
-          setNewCourses([...publishedCourses].reverse().slice(0, 5));
+          setTrendingCourses(publishedCourses);
+          setNewCourses([...publishedCourses].reverse());
         }
       } catch (error) {
         console.error("Failed to fetch catalog data:", error);
@@ -142,168 +146,206 @@ export default function CatalogPage() {
     setHasSearched(false);
   };
 
+  const filteredTrending = selectedCategory === "All" 
+    ? trendingCourses.slice(0, 8)
+    : trendingCourses.filter(c => c.category?.name === selectedCategory).slice(0, 8);
+
   if (loading) return <CatalogPageSkeleton />;
 
   return (
-    <div className="min-h-screen bg-background pt-20 pb-20 text-foreground">
-      {/* ================= HEADER SECTION (Vercel Style) ================= */}
-      <div className="sticky top-16 z-30 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container py-4 md:py-6">
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            {/* Title Area */}
-            <div className="space-y-1">
-              <h1 className="font-semibold text-2xl tracking-tight">
-                Explore Catalog
-              </h1>
-              <p className="text-muted-foreground text-sm">
-                Browse categories or search for specific courses.
-              </p>
-            </div>
+    <div className="min-h-screen bg-background text-foreground">
+      {/* ================= HERO SECTION ================= */}
+      <section className="relative overflow-hidden border-b border-white/5 bg-neutral-950 pt-32 pb-24 dark:bg-black">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.08),transparent_70%)]" />
+        <div className="container relative z-10 mx-auto px-4">
+          <div className="mx-auto max-w-4xl text-center space-y-8">
+            <motion.div
+              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/5 px-4 py-1.5 text-emerald-500 text-xs font-bold uppercase tracking-widest"
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
+              Academic Catalog 2026
+            </motion.div>
 
-            {/* Search Input (Minimalist) */}
-            <div className="relative w-full md:w-[320px]">
-              <div className="relative">
-                <Search className="absolute top-2.5 left-2.5 h-4 w-4 text-muted-foreground" />
-                <Input
-                  className="h-9 w-full border-border/50 bg-muted/50 pr-9 pl-9 text-sm transition-all focus-visible:ring-1 focus-visible:ring-primary/20"
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search courses..."
-                  type="text"
-                  value={searchQuery}
-                />
-                {(searchQuery || isSearching) && (
-                  <div className="absolute top-2.5 right-2.5">
-                    {isSearching ? (
-                      <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
-                    ) : (
-                      <button
-                        className="text-muted-foreground hover:text-foreground"
-                        onClick={clearSearch}
-                      >
-                        <X className="h-4 w-4" />
-                      </button>
-                    )}
-                  </div>
-                )}
+            <h1 className="text-4xl font-extrabold tracking-tight text-white md:text-6xl lg:text-7xl">
+              Elevate Your <HighlightText text="Potential" />
+            </h1>
+            
+            <p className="mx-auto max-w-2xl text-lg text-neutral-400 md:text-xl">
+              Discover industry-leading courses taught by world-class practitioners. 
+              Search our curated catalog to find your next career breakthrough.
+            </p>
+
+            {/* Premium Search Hub */}
+            <div className="mx-auto max-w-2xl">
+              <div className="relative group">
+                <div className="absolute -inset-1 rounded-2xl bg-linear-to-r from-emerald-500 to-teal-500 opacity-20 blur-sm transition-all duration-500 group-hover:opacity-40" />
+                <div className="relative flex items-center bg-neutral-900 rounded-xl border border-white/10 p-2 shadow-2xl backdrop-blur-xl transition-all group-focus-within:border-emerald-500/50">
+                  <Search className="ms-3 h-5 w-5 text-neutral-500" />
+                  <Input
+                    className="border-0 bg-transparent py-6 text-lg text-white placeholder:text-neutral-600 focus-visible:ring-0 focus-visible:ring-offset-0"
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search by topic, skill, or instructor..."
+                    type="text"
+                    value={searchQuery}
+                  />
+                  {(searchQuery || isSearching) && (
+                    <div className="me-2">
+                      {isSearching ? (
+                        <Loader2 className="h-5 w-5 animate-spin text-emerald-500" />
+                      ) : (
+                        <Button 
+                          variant="ghost" 
+                          size="icon" 
+                          className="h-8 w-8 text-neutral-500 hover:text-white"
+                          onClick={clearSearch}
+                        >
+                          <X className="h-5 w-5" />
+                        </Button>
+                      )}
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* ================= MAIN CONTENT ================= */}
-      <div className="container space-y-12 py-8">
+      {/* ================= MAIN CONTENT SECTION ================= */}
+      <div className="container mx-auto px-4 py-16 space-y-20">
+        
+        {!hasSearched && (
+          <>
+            {/* Premium Segmented Tabs for Categories */}
+            <div className="space-y-8">
+              <div className="flex flex-col items-center justify-center space-y-4 text-center">
+                <h2 className="text-3xl font-bold tracking-tight">Curated <span className="text-emerald-500">Categories</span></h2>
+                <p className="text-neutral-500 dark:text-neutral-400">Filter through our diverse range of specializations.</p>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-2 rounded-2xl bg-neutral-100 dark:bg-white/5 p-2 backdrop-blur-md md:rounded-full max-w-fit mx-auto border border-white/5 shadow-inner">
+                {["All", ...allCategories.map(cat => cat.name)].map((tab) => {
+                  const isActive = selectedCategory === tab;
+                  return (
+                    <button
+                      className={cn(
+                        "relative rounded-full px-6 py-2.5 font-bold text-sm transition-all duration-500 focus-visible:outline-none",
+                        isActive
+                          ? "text-white"
+                          : "text-neutral-500 hover:text-neutral-900 dark:hover:text-white"
+                      )}
+                      key={tab}
+                      onClick={() => setSelectedCategory(tab)}
+                    >
+                      {isActive && (
+                        <motion.div
+                          className="absolute inset-0 rounded-full bg-emerald-500 shadow-lg shadow-emerald-500/20"
+                          layoutId="catalogTab"
+                          transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                        />
+                      )}
+                      <span className="relative z-10">{tab}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Trending Section */}
+            <section className="space-y-8">
+              <div className="flex items-end justify-between border-b border-white/10 pb-4">
+                <div className="space-y-1">
+                  <h3 className="text-2xl font-bold tracking-tight">
+                    {selectedCategory === "All" ? "Featured Courses" : `${selectedCategory} Tracks`}
+                  </h3>
+                  <p className="text-sm text-neutral-500 uppercase tracking-widest font-medium">Handpicked for Excellence</p>
+                </div>
+                <Button variant="link" className="text-emerald-500 font-bold p-0 h-auto">View All Tracks <ArrowRight className="ms-2 h-4 w-4" /></Button>
+              </div>
+
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={selectedCategory}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.4 }}
+                  className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+                >
+                  {filteredTrending.length > 0 ? (
+                    filteredTrending.map((course) => (
+                      <CourseCard course={course} key={course._id} />
+                    ))
+                  ) : (
+                    <div className="col-span-full flex flex-col items-center justify-center py-20 bg-white/5 rounded-3xl border border-dashed border-white/10">
+                      <p className="text-neutral-500 font-medium">No courses available in this category yet.</p>
+                    </div>
+                  )}
+                </motion.div>
+              </AnimatePresence>
+            </section>
+
+            {/* "New Arrivals" using Slider for visual variety */}
+            {newCourses.length > 0 && selectedCategory === "All" && (
+              <section className="space-y-8 rounded-4xl bg-emerald-500/5 p-8 md:p-12 border border-emerald-500/10">
+                <div className="flex items-center justify-between">
+                  <div className="space-y-1">
+                    <h2 className="text-3xl font-extrabold tracking-tight">New <span className="text-emerald-500">Arrivals</span></h2>
+                    <p className="text-neutral-500 font-medium">Fresh content added this week.</p>
+                  </div>
+                </div>
+                <CourseSlider courses={newCourses.slice(0, 10)} />
+              </section>
+            )}
+          </>
+        )}
+
         {/* --- SEARCH RESULTS VIEW --- */}
-        {hasSearched ? (
+        {hasSearched && (
           <motion.div
             animate={{ opacity: 1 }}
-            className="space-y-6"
+            className="space-y-12"
             initial={{ opacity: 0 }}
           >
-            <div className="flex items-center justify-between">
-              <h2 className="font-medium text-lg">
-                Results for{" "}
-                <span className="text-primary">"{debouncedSearchQuery}"</span>
-              </h2>
-              <Badge className="text-xs" variant="secondary">
-                {searchResults.length} found
-              </Badge>
+            <div className="flex items-center justify-between border-b border-white/10 pb-6">
+              <div className="space-y-2">
+                <h2 className="text-3xl font-bold tracking-tight">
+                  Search Results for <span className="text-emerald-500">"{debouncedSearchQuery}"</span>
+                </h2>
+                <p className="text-neutral-500 font-medium">{searchResults.length} programs discovered</p>
+              </div>
+              <Button variant="outline" onClick={clearSearch} className="rounded-full">Clear Search</Button>
             </div>
 
             {searchResults.length > 0 ? (
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {searchResults.map((course) => (
                   <CourseCard course={course} key={course._id} />
                 ))}
               </div>
             ) : (
-              <div className="flex flex-col items-center justify-center rounded-xl border border-dashed bg-muted/30 py-20 text-center">
-                <Search className="mb-3 h-10 w-10 text-muted-foreground opacity-50" />
-                <h3 className="font-medium text-lg">No results found</h3>
-                <p className="mt-1 text-muted-foreground text-sm">
-                  Try adjusting your search query or browse categories.
+              <div className="flex flex-col items-center justify-center rounded-[3rem] border border-dashed border-white/10 bg-white/5 py-32 text-center">
+                <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-3xl bg-emerald-500/10 text-emerald-500">
+                  <Search className="h-10 w-10" />
+                </div>
+                <h3 className="text-2xl font-bold">No programs match your search</h3>
+                <p className="mt-2 max-w-sm text-neutral-500">
+                  Try adjusting your keywords or explore our trending categories above.
                 </p>
                 <Button
-                  className="mt-4"
+                  className="mt-8 rounded-full px-8 bg-emerald-500 hover:bg-emerald-600"
                   onClick={clearSearch}
-                  size="sm"
-                  variant="outline"
                 >
-                  Clear Search
+                  Return to Catalog
                 </Button>
               </div>
             )}
           </motion.div>
-        ) : (
-          /* --- DEFAULT VIEW --- */
-          <div className="fade-in-50 slide-in-from-bottom-4 animate-in space-y-16 duration-500">
-            {/* Categories Grid */}
-            <section className="space-y-4">
-              <h3 className="font-semibold text-lg tracking-tight">
-                Categories
-              </h3>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-                {allCategories.map((cat) => {
-                  const style = getCategoryStyle(cat.name);
-                  const Icon = style.icon;
-                  return (
-                    <Link
-                      className="group outline-none"
-                      href={`/catalog/${cat.slug}`}
-                      key={cat._id}
-                    >
-                      <Card className="h-full border border-border/50 bg-background/50 shadow-sm transition-all duration-200 hover:border-primary/20 hover:bg-muted/50 hover:shadow-md">
-                        <CardContent className="flex items-center gap-4 p-4">
-                          <div
-                            className={`rounded-md p-2.5 ${style.bg} ${style.color}`}
-                          >
-                            <Icon className="h-5 w-5" />
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-center justify-between">
-                              <h4 className="truncate font-medium text-sm transition-colors group-hover:text-primary">
-                                {cat.name}
-                              </h4>
-                              <ArrowRight className="-translate-x-2 h-3.5 w-3.5 text-muted-foreground/50 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
-                            </div>
-                            <p className="mt-0.5 truncate text-muted-foreground text-xs">
-                              View courses
-                            </p>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    </Link>
-                  );
-                })}
-              </div>
-            </section>
-
-            {/* Trending Courses */}
-            {trendingCourses.length > 0 && (
-              <section className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <h2 className="font-semibold text-lg tracking-tight">
-                    Popular Now
-                  </h2>
-                </div>
-                <CourseSlider courses={trendingCourses} />
-              </section>
-            )}
-
-            <Separator className="bg-border/60" />
-
-            {/* New Arrivals */}
-            {newCourses.length > 0 && (
-              <section className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <h2 className="font-semibold text-lg tracking-tight">
-                    Just Added
-                  </h2>
-                </div>
-                <CourseSlider courses={newCourses} />
-              </section>
-            )}
-          </div>
         )}
       </div>
     </div>

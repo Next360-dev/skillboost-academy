@@ -103,9 +103,9 @@ export default function InstructorDashboard() {
 
   // Helper for currency formatting
   const formatCurrency = (amount: number) =>
-    new Intl.NumberFormat("en-IN", {
+    new Intl.NumberFormat("en-US", {
       style: "currency",
-      currency: "INR",
+      currency: "USD",
       maximumFractionDigits: 0,
     }).format(amount);
 
@@ -171,7 +171,7 @@ export default function InstructorDashboard() {
           value={
             courses.length > 0
               ? formatCurrency(totalEarnings / courses.length)
-              : "₹0"
+              : "$0"
           }
         />
       </div>

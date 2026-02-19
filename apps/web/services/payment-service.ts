@@ -86,7 +86,7 @@ export async function buyCourse(
       currency: orderResponse.data.currency,
       amount: orderResponse.data.amount.toString(),
       order_id: orderResponse.data.orderId,
-      name: "Zenith Academy",
+      name: "Skillboost Academy",
       description: "Thank you for purchasing the course",
       prefill: {
         name: userDetails.firstName + " " + userDetails.lastName,
@@ -101,7 +101,7 @@ export async function buyCourse(
       },
     };
 
-    const paymentObject = new window.Razorpay(options);
+    const paymentObject = new (window as any).Razorpay(options);
     paymentObject.open();
     paymentObject.on("payment.failed", () => {
       toast.error("Payment Failed");

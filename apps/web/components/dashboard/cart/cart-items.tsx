@@ -45,7 +45,7 @@ export default function CartItems() {
                   </Link>
                   {/* Mobile Price (Hidden on Desktop to keep layout clean) */}
                   <div className="font-bold text-lg sm:hidden">
-                    ₹{course.price.toLocaleString("en-IN")}
+                    ${course.price.toLocaleString("en-US")}
                   </div>
                 </div>
 
@@ -83,11 +83,11 @@ export default function CartItems() {
             <div className="flex flex-row items-end justify-between gap-4 sm:flex-col sm:border-border/50 sm:border-l sm:pl-4">
               <div className="hidden space-y-1 text-right sm:block">
                 <p className="font-bold text-foreground text-xl">
-                  ₹{course.price.toLocaleString("en-IN")}
+                  ${course.price.toLocaleString("en-US")}
                 </p>
                 {/* Fake original price for UX effect */}
                 <p className="text-muted-foreground text-xs line-through">
-                  ₹{(course.price * 1.2).toFixed(0)}
+                  ${(course.price * 1.2).toFixed(0)}
                 </p>
               </div>
 

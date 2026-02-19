@@ -1,6 +1,10 @@
 {
   "name": "zenith-minds",
   "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev ",
@@ -28,5 +32,8 @@
   "engines": {
     "node": ">=20"
   },
-  "packageManager": "pnpm@9.14.4"
+  "packageManager": "pnpm@9.14.4",
+  "dependencies": {
+    "@radix-ui/react-avatar": "^1.1.11"
+  }
 }

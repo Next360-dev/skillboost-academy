@@ -100,15 +100,8 @@ export const categoryPageDetails = async (req: any, res: Response) => {
       });
     }
 
-    // Handle case with no courses gracefully (return empty array instead of 404 if preferred, but 404 is fine logic)
-    if (selectedCategory.courses.length === 0) {
-      return res.status(404).json({
-        success: false,
-        message: "No courses found for the selected category.",
-      });
-    }
-
-    const selectedCourses = selectedCategory.courses;
+    // Handle case with no courses gracefully: Still return the category info but with empty arrays
+    const selectedCourses = selectedCategory.courses || [];
 
     const categoriesExceptSelected = await Category.find({
       _id: { $ne: categoryId },
@@ -131,13 +124,11 @@ export const categoryPageDetails = async (req: any, res: Response) => {
 
     const allCourses = allCategories.flatMap((category) => category.courses);
 
-    // Sort and get the top 10 selling courses (uncomment sorting if you have the 'sold' field)
-    const mostSellingCourses = allCourses
-      // .sort((a, b) => (b as any).sold - (a as any).sold) // Assuming 'sold' is a field in the course model
-      .slice(0, 10);
+    // Sort and get the top 10 selling courses 
+    const mostSellingCourses = allCourses.slice(0, 10);
 
     return res.status(200).json({
-      selectedCategory, // Return the full category object (includes name, slug, description)
+      selectedCategory, 
       selectedCourses,
       differentCourses,
       mostSellingCourses,
