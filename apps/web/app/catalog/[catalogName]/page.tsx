@@ -46,7 +46,7 @@ const MOCK_COURSES: Record<string, any[]> = {
       courseName: "Options Mastery Elite",
       thumbnail: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?q=80&w=800",
       price: 149,
-      instructor: { firstName: "Sara", lastName: "Khan", image: "https://i.pravatar.cc/150?u=sara" },
+      instructor: { firstName: "Rylan ", lastName: "Benson"},
       ratingAndReviews: [{ rating: 5 }, { rating: 5 }, { rating: 5 }, { rating: 5 }],
       category: { name: "Trading & Finance" },
       courseContent: [1, 2, 3, 4, 5],

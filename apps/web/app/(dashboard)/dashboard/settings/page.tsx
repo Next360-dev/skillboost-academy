@@ -314,7 +314,7 @@ export default function Settings() {
                   <FormItem>
                     <FormLabel>Contact Number</FormLabel>
                     <FormControl>
-                      <Input placeholder="+1 (555) 000-0000" {...field} />
+                      <Input placeholder="+509 43732988" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

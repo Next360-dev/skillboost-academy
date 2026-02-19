@@ -72,7 +72,7 @@ export default function ContactContent() {
                     label: "Email Us",
                     value: "contactskillboostacademy@gmail.com",
                     desc: "For general inquiries and support.",
-                    href: "contactskillboostacademy@gmail.com"
+                    href: "mailto:contactskillboostacademy@gmail.com"
                   },
                   {
                     icon: Phone,
