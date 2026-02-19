@@ -31,7 +31,7 @@
     "node-schedule": "^2.1.1",
     "otp-generator": "^4.0.1",
     "razorpay": "^2.9.4",
-    "resend": "^4.6.0",
+    "resend": "^6.9.2",
     "xss-clean": "^0.1.4"
   },
   "devDependencies": {
