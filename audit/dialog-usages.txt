@@ -1,4 +1,0 @@
-C:\Users\gunny\development\main projects\Zenith-Academy-master\Zenith-Academy-master\apps\web\components\ui\command.tsx
-C:\Users\gunny\development\main projects\Zenith-Academy-master\Zenith-Academy-master\apps\web\components\dashboard\view-course\review-modal.tsx
-C:\Users\gunny\development\main projects\Zenith-Academy-master\Zenith-Academy-master\apps\web\components\dashboard\add-course\course-builder\subsection-modal.tsx
-C:\Users\gunny\development\main projects\Zenith-Academy-master\Zenith-Academy-master\apps\web\components\dashboard\add-course\course-builder\confirmation-modal.tsx

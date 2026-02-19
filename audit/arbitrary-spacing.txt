@@ -1,2 +1,0 @@
-C:\Users\gunny\development\main projects\Zenith-Academy-master\Zenith-Academy-master\apps\web\components\ui\navigation-menu.tsx
-C:\Users\gunny\development\main projects\Zenith-Academy-master\Zenith-Academy-master\apps\web\components\ui\tabs.tsx
