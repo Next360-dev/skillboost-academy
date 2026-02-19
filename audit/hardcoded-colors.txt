@@ -1,0 +1,3 @@
+C:\Users\gunny\development\main projects\Zenith-Academy-master\Zenith-Academy-master\apps\web\components\ui\arrow-right.tsx
+C:\Users\gunny\development\main projects\Zenith-Academy-master\Zenith-Academy-master\apps\web\components\home\hero.tsx
+C:\Users\gunny\development\main projects\Zenith-Academy-master\Zenith-Academy-master\apps\web\components\home\code-blocks.tsx

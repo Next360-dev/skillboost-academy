@@ -1,0 +1,32 @@
+{
+  "name": "zenith-minds",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev ",
+    "build:api": "turbo run build --filter=api",
+    "build:web": "turbo run build --filter=web",
+    "dev:api": "turbo run dev --filter=api",
+    "dev:web": "turbo run dev --filter=web",
+    "start:api": "turbo run start --filter=api",
+    "start:web": "turbo run start --filter=web",
+    "clean": "turbo run clean",
+    "format": "npx ultracite fix",
+    "lint": "npx ultracite lint",
+    "test": "turbo run test",
+    "biome-check": "biome check --log-level=error --max-diagnostics=300",
+    "type": "turbo type",
+    "fix": "biome check --write --unsafe"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.2.5",
+    "@workspace/typescript-config": "workspace:*",
+    "turbo": "^2.5.4",
+    "typescript": "5.9.2",
+    "ultracite": "5.6.2"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@9.14.4"
+}
